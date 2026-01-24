@@ -80,13 +80,23 @@ jobs:
 
 Want to use this with Azure Pipelines instead of GitHub Actions? 
 
-See the **[Azure DevOps Task Implementation Plan](AZURE_DEVOPS_TASK_PLAN.md)** for a comprehensive guide on converting this GitHub Action into an Azure DevOps extension.
+**📚 [Complete Documentation Index](examples/azure-devops/INDEX.md)** - Start here!
 
-The `examples/azure-devops/` directory contains:
-- Example configuration files (`vss-extension.json`, `task.json`)
-- Adapted PowerShell scripts for Azure DevOps
-- Step-by-step implementation guide
-- Example Azure Pipeline YAML
+We've created comprehensive documentation (50,000+ words) to help you convert this GitHub Action into an Azure DevOps Task:
+
+- **[Quick Start Guide](examples/azure-devops/QUICKSTART.md)** - Fast implementation path (10 min read)
+- **[Implementation Checklist](examples/azure-devops/CHECKLIST.md)** - Complete step-by-step checklist
+- **[Architecture Guide](examples/azure-devops/ARCHITECTURE.md)** - Visual diagrams and flow charts
+- **[FAQ](examples/azure-devops/FAQ.md)** - 40+ questions answered
+- **[Master Plan](AZURE_DEVOPS_TASK_PLAN.md)** - Comprehensive implementation plan
+
+The `examples/azure-devops/` directory includes:
+- Ready-to-use configuration files (`vss-extension.json`, `task.json`)
+- Two PowerShell script approaches (with/without SDK)
+- Build configuration (`package.json`, `.vscodeignore`)
+- Complete example Azure Pipeline
+
+**Estimated implementation time: 6-11 hours**
 
 ## License
 
