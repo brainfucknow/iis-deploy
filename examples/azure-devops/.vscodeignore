@@ -1,0 +1,17 @@
+# Files to exclude from the packaged extension
+.git
+.gitignore
+.vscode
+.github
+scripts/
+*.tests.ps1
+test/
+tests/
+*.md
+!README.md
+sample-github-azure-deploy.yml
+action.yml
+node_modules/
+*.vsix
+examples/
+AZURE_DEVOPS_TASK_PLAN.md

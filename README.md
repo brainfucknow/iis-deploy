@@ -76,6 +76,18 @@ jobs:
           destination-path: 'C:\inetpub\website-releases'
 ```
 
+## Azure DevOps Task
+
+Want to use this with Azure Pipelines instead of GitHub Actions? 
+
+See the **[Azure DevOps Task Implementation Plan](AZURE_DEVOPS_TASK_PLAN.md)** for a comprehensive guide on converting this GitHub Action into an Azure DevOps extension.
+
+The `examples/azure-devops/` directory contains:
+- Example configuration files (`vss-extension.json`, `task.json`)
+- Adapted PowerShell scripts for Azure DevOps
+- Step-by-step implementation guide
+- Example Azure Pipeline YAML
+
 ## License
 
 The scripts and documentation in this project are released under the [MIT License](LICENSE)

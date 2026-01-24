@@ -1,0 +1,76 @@
+{
+  "manifestVersion": 1,
+  "id": "iis-versioned-deploy",
+  "name": "IIS Versioned Deploy",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "description": "Deploy websites to IIS with versioned directories for zero-downtime deployments. This extension creates versioned directories and switches IIS to point to the new version, allowing for easy rollback and minimal downtime.",
+  "categories": [
+    "Azure Pipelines"
+  ],
+  "tags": [
+    "IIS",
+    "Deploy",
+    "Deployment",
+    "Windows",
+    "Web",
+    "Versioned",
+    "Release"
+  ],
+  "icons": {
+    "default": "images/extension-icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "README.md"
+    },
+    "license": {
+      "path": "LICENSE"
+    }
+  },
+  "links": {
+    "home": {
+      "uri": "https://github.com/brainfucknow/iis-deploy"
+    },
+    "repository": {
+      "uri": "https://github.com/brainfucknow/iis-deploy"
+    },
+    "issues": {
+      "uri": "https://github.com/brainfucknow/iis-deploy/issues"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/brainfucknow/iis-deploy"
+  },
+  "branding": {
+    "color": "rgb(34, 34, 34)",
+    "theme": "dark"
+  },
+  "files": [
+    {
+      "path": "IisDeployTask"
+    },
+    {
+      "path": "images",
+      "addressable": true
+    }
+  ],
+  "contributions": [
+    {
+      "id": "iis-deploy-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": [
+        "ms.vss-distributed-task.tasks"
+      ],
+      "properties": {
+        "name": "IisDeployTask"
+      }
+    }
+  ]
+}

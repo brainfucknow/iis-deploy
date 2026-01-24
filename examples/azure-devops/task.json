@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "ba04148c-1732-4f46-b3b3-7fc57add9bf9",
+  "name": "IisVersionedDeploy",
+  "friendlyName": "IIS Versioned Deploy",
+  "description": "Deploy a website to IIS with versioned directories for zero-downtime deployments",
+  "helpMarkDown": "[More Information](https://github.com/brainfucknow/iis-deploy)",
+  "category": "Deploy",
+  "author": "brainfucknow",
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Deploy $(websiteName) to IIS",
+  "groups": [
+    {
+      "name": "advanced",
+      "displayName": "Advanced",
+      "isExpanded": false
+    }
+  ],
+  "inputs": [
+    {
+      "name": "websiteName",
+      "type": "string",
+      "label": "Website Name",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "The name of the IIS website to deploy to. This website must already exist in IIS."
+    },
+    {
+      "name": "sourcePath",
+      "type": "filePath",
+      "label": "Source Path",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "The path to the source directory containing the files to deploy. This can be an absolute path or relative to the build workspace."
+    },
+    {
+      "name": "destinationPath",
+      "type": "string",
+      "label": "Destination Path",
+      "defaultValue": "",
+      "required": true,
+      "helpMarkDown": "The parent directory where versioned deployments will be stored. Versioned directories (r_1, r_2, etc.) will be created inside this path."
+    },
+    {
+      "name": "numberToKeep",
+      "type": "string",
+      "label": "Number to Keep",
+      "defaultValue": "4",
+      "required": false,
+      "groupName": "advanced",
+      "helpMarkDown": "Number of previous deployments to keep. Older deployments will be automatically cleaned up."
+    }
+  ],
+  "demands": [
+    "PowerShell"
+  ],
+  "minimumAgentVersion": "2.144.0",
+  "execution": {
+    "PowerShell3": {
+      "target": "deploy.ps1",
+      "platforms": [
+        "windows"
+      ]
+    }
+  },
+  "messages": {
+    "DeploymentStarted": "Starting deployment for site '%s'",
+    "DeploymentCompleted": "Deployment completed successfully",
+    "DeploymentFailed": "An error occurred during deployment: %s",
+    "SiteNotFound": "Site '%s' not found in IIS",
+    "CreatingDirectory": "Creating directory %s",
+    "CopyingFiles": "Copying files from %s to %s",
+    "UpdatingPhysicalPath": "Updating physical path for site '%s' to '%s'",
+    "RemovingOldDirectory": "Removing old directory: %s",
+    "NoDirectoriesToCleanup": "No old directories to clean up"
+  }
+}

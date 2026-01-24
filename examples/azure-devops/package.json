@@ -1,0 +1,27 @@
+{
+  "name": "iis-deploy-azdo-extension",
+  "version": "1.0.0",
+  "description": "Build and packaging scripts for IIS Deploy Azure DevOps extension",
+  "scripts": {
+    "package": "tfx extension create --manifest-globs vss-extension.json",
+    "package:dev": "tfx extension create --manifest-globs vss-extension.json --publisher dev",
+    "publish": "tfx extension publish --manifest-globs vss-extension.json",
+    "publish:dev": "tfx extension publish --manifest-globs vss-extension.json --share-with your-org-name"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brainfucknow/iis-deploy"
+  },
+  "keywords": [
+    "azure-devops",
+    "azure-pipelines",
+    "iis",
+    "deployment",
+    "windows"
+  ],
+  "author": "brainfucknow",
+  "license": "MIT",
+  "devDependencies": {
+    "tfx-cli": "^0.15.0"
+  }
+}
